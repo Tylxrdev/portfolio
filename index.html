@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyler Aigbekaen | Aspiring Front-End / Software Developer</title>
+  <meta name="description" content="Portfolio of Tyler Aigbekaen, a computer science student at the University of Benin learning web development.">
+
+  <!-- Fonts (needs internet). If offline, the page falls back to system fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="layout">
+
+    <!-- SIDEBAR: stays on screen while you scroll (on large screens) -->
+    <header class="sidebar">
+      <div class="sidebar-inner">
+        <h1 class="name">Tyler<br>Aigbekaen</h1>
+        <p class="tagline">Aspiring Front-End / Software Developer.</p>
+
+        <!-- Menu button: only used on small screens (see script.js) -->
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+        <nav id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+
+        <p class="sidebar-note">Benin City, Nigeria</p>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main" class="content">
+
+      <section id="about">
+        <h2>About</h2>
+
+        <!-- YOUR PHOTO: save it as images/profile.jpg (inside the images folder next to index.html).
+             If your file has a different name or type (like .png), change the src below. -->
+        <figure class="about-photo">
+          <img src="images/profile.jpeg" alt="Photo of Tyler Aigbekaen" width="320" height="400">
+        </figure>
+
+        <p>Hi, I'm Tyler Aigbekaen, a Computer Science undergraduate at the University of Benin with a growing passion for technology and web development.
+
+I'm an aspiring Front-End Developer who enjoys turning ideas and designs into clean, functional and user-friendly web interfaces. I have foundational knowledge of HTML and CSS and enjoy experimenting with layouts, styling and website design as I continue to develop my skills.</p>
+        <p>Beyond web development, my 12-week SIWES experience at NNPC Exploration and Production Limited introduced me to enterprise IT operations, technical support, troubleshooting and cybersecurity awareness. This experience strengthened my problem-solving abilities and broadened my understanding of technology beyond coding.
+
+I'm always eager to learn, explore new technologies and take on projects that challenge me to grow. My goal is to become a skilled software developer who builds meaningful digital experiences and solves real-world problems.</p>
+        <!-- TIP: Replace or add a sentence about what you enjoy building or why you got into code. -->
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+
+        <h3>Using now</h3>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Responsive Design</li>
+        </ul>
+
+        <h3>Learning next</h3>
+        <ul class="tags tags-next">
+          <li>JavaScript</li>
+          <li>Git and GitHub</li>
+          <li>React</li>
+        </ul>
+        <!-- TIP: Move a skill from "Learning next" to "Using now" once you've built something with it. -->
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <article class="project">
+          <h3>This portfolio website</h3>
+          <p class="meta">HTML, CSS &middot; In progress</p>
+          <p>A responsive personal site written by hand, with no frameworks. It's where I practice layout, spacing and typography.</p>
+          <!-- When you host it, add: <a href="YOUR-LIVE-LINK">View live site</a> -->
+        </article>
+
+        <article class="project project-empty">
+          <h3>Omnira Ai: coming soon</h3>
+          <p class="meta">React, Python, Node.js &middot; Status</p>
+          <p>Your personal A.I Companion!</p>
+          <!-- Copy this whole <article> block for every new project. -->
+        </article>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <article class="entry">
+          <h3>SIWES industrial trainee, IT Department</h3>
+          <p class="meta">NNPC E&amp;P Limited (NEPL) &middot; 12 weeks, August to October 2026</p>
+          <p>Completed my student industrial work experience placement in the company's IT department.</p>
+          <p>gaining hands-on exposure to IT support, troubleshooting, hardware maintenance, networking and enterprise IT systems. Collaborated with IT personnel and participated in technical tasks and cybersecurity awareness presentations.</p>
+          <!-- TIP: Add 2 or 3 sentences about real tasks you did or tools you used there. -->
+        </article>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+
+        <article class="entry">
+          <h3>B.Sc. Computer Science</h3>
+          <p class="meta">University of Benin &middot; Currently in 300 level</p>
+        </article>
+
+        <article class="entry">
+          <h3>Web development (self-study)</h3>
+          <p class="meta">freeCodeCamp &middot; In progress</p>
+          <p>Learning HTML, CSS and JavaScript through hands-on lessons.</p>
+        </article>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>I'm open to internships, mentorship and conversations about tech.</p>
+        <ul class="contact-list">
+          <!-- REPLACE the links below with your real details. -->
+          <li><a href="mailto:tyleraigbekaen@gmail.com">tyleraigbekaen@gmail.com</a></li>
+          <li><a href="https://github.com/Tylxrdev">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tyler-aigbekaen-91b3143a0/">LinkedIn</a></li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <p>&copy; 2026 Tyler Aigbekaen. Built with HTML, CSS & JavaScript.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Back to top: stays hidden until you scroll down (see script.js) -->
+  <button class="to-top" type="button" aria-label="Back to top" hidden>&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

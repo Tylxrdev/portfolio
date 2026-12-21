@@ -1,0 +1,505 @@
+/* ==========================================================
+   Tyler Aigbekaen portfolio
+   Change the colors and fonts in the :root block below and
+   the whole site updates.
+   ========================================================== */
+
+:root {
+  /* Colors */
+  --ink: #17262a;        /* sidebar background and main text */
+  --chalk: #edf0ea;      /* page background */
+  --panel: #e0e6dd;      /* project and entry backgrounds */
+  --line: #bcc6b8;       /* thin borders */
+  --muted: #475955;      /* secondary text */
+  --brass: #7a5710;      /* accent on light background */
+  --brass-light: #dbb45c;/* accent on dark background */
+
+  /* Fonts */
+  --font-heading: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+
+  /* Layout */
+  --sidebar-width: 20rem;
+}
+
+/* ---------- Reset and base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--chalk);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--brass);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+/* Visible keyboard focus for everyone who navigates with Tab */
+a:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--chalk);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Page layout: sidebar + content ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.sidebar-inner {
+  position: sticky;      /* keeps the sidebar visible while scrolling */
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 2rem 2rem;
+}
+
+.name {
+  font-size: 3.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brass-light);
+  margin-bottom: 1.25rem;
+}
+
+.tagline {
+  color: #c9d3cc;
+  max-width: 16rem;
+  margin-bottom: 2.5rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.35rem 0 0.35rem 1rem;
+  border-left: 2px solid #3a4d51;
+  color: var(--chalk);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  border-left-color: var(--brass-light);
+  color: var(--brass-light);
+}
+
+.sidebar a:focus-visible {
+  outline-color: var(--brass-light);
+}
+
+.sidebar-note {
+  margin: auto 0 0;
+  font-size: 0.9375rem;
+  color: #9fb0a9;
+}
+
+/* ---------- Main content ---------- */
+
+.content {
+  padding: 4rem 3rem 2rem;
+  max-width: 52rem;
+}
+
+section {
+  padding-bottom: 3.5rem;
+  scroll-margin-top: 2rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.meta {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Skills ---------- */
+
+#skills h3 {
+  font-size: 1rem;
+  margin: 1.25rem 0 0.6rem;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.tags li {
+  padding: 0.3rem 0.9rem;
+  background: var(--ink);
+  color: var(--chalk);
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+/* Skills you're still learning: outlined instead of filled */
+.tags-next li {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px dashed var(--muted);
+}
+
+/* ---------- Projects and entries ---------- */
+
+.project,
+.entry {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--brass);
+}
+
+.project p:last-child,
+.entry p:last-child {
+  margin-bottom: 0;
+}
+
+/* Placeholder project: dashed border so it's obvious it's a template */
+.project-empty {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+  border-left: 4px dashed var(--line);
+  color: var(--muted);
+}
+
+/* ---------- Contact ---------- */
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-list li {
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ==========================================================
+   Smaller screens: the sidebar becomes a header at the top
+   ========================================================== */
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-inner {
+    position: static;
+    height: auto;
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .name {
+    font-size: 2.5rem;
+  }
+
+  .name br {
+    display: none;
+  }
+
+  .tagline {
+    max-width: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .nav-list a {
+    padding: 0.35rem 0;
+    border-left: 0;
+    border-bottom: 2px solid #3a4d51;
+  }
+
+  .nav-list a:hover {
+    border-bottom-color: var(--brass-light);
+  }
+
+  .sidebar-note {
+    margin-top: 1.25rem;
+  }
+
+  .content {
+    padding: 2.5rem 1.5rem 1.5rem;
+  }
+}
+
+
+/* ==========================================================
+   ADDED FOR JAVASCRIPT FEATURES (script.js)
+   Everything above this line is your original CSS.
+   ========================================================== */
+
+/* ---------- Buttons ---------- */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sidebar button:focus-visible {
+  outline-color: var(--brass-light);
+}
+
+/* Dark mode button in the sidebar */
+.theme-toggle {
+  align-self: flex-start;
+  margin-top: 2rem;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  color: var(--chalk);
+  border: 1.5px solid #3a4d51;
+  border-radius: 0.25rem;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brass-light);
+  color: var(--brass-light);
+}
+
+/* Menu button: hidden on large screens, shown in the mobile block below */
+.menu-toggle {
+  display: none;
+}
+
+/* Back-to-top button */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: var(--ink);
+  color: var(--chalk);
+  border: 0;
+  border-radius: 50%;
+}
+
+.to-top:hover {
+  background: var(--brass);
+  color: #fff;
+}
+
+/* ---------- Active section link (set by script.js) ---------- */
+
+.nav-list a[aria-current="true"] {
+  border-left-color: var(--brass-light);
+  color: var(--brass-light);
+  font-weight: 500;
+}
+
+/* ---------- Dark theme ----------
+   script.js adds data-theme="dark" to the <html> tag.
+   We reuse your existing variables with dark values, so nothing
+   above needs to change. The sidebar gets its own dark colors
+   because it uses --ink as a background (the page uses it as text). */
+
+:root[data-theme="dark"] {
+  --ink: #e4eae2;
+  --chalk: #0e1a1d;
+  --panel: #16272b;
+  --line: #2c4247;
+  --muted: #9fb0a9;
+  --brass: #dbb45c;
+}
+
+:root[data-theme="dark"] .sidebar {
+  background: #081114;
+  color: #edf0ea;
+}
+
+:root[data-theme="dark"] .nav-list a {
+  color: #edf0ea;
+  border-left-color: #26383c;
+}
+
+:root[data-theme="dark"] .nav-list a:hover,
+:root[data-theme="dark"] .nav-list a[aria-current="true"] {
+  border-left-color: var(--brass-light);
+  color: var(--brass-light);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  color: #edf0ea;
+  border-color: #26383c;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+  border-color: var(--brass-light);
+  color: var(--brass-light);
+}
+
+/* ---------- Smaller screens: collapsible menu ---------- */
+
+@media (max-width: 56rem) {
+  .menu-toggle {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 0.75rem;
+    background: transparent;
+    color: var(--chalk);
+    border: 1.5px solid #3a4d51;
+    border-radius: 0.25rem;
+  }
+
+  :root[data-theme="dark"] .menu-toggle {
+    color: #edf0ea;
+    border-color: #26383c;
+  }
+
+  /* Only hide the menu when JavaScript is running,
+     so the links still show if the script fails to load. */
+  .js .nav-collapsed {
+    display: none;
+  }
+
+  .nav-list a[aria-current="true"] {
+    border-bottom-color: var(--brass-light);
+  }
+
+  .theme-toggle {
+    margin-top: 1rem;
+  }
+}
+
+
+/* ==========================================================
+   ABOUT PHOTO
+   ========================================================== */
+
+.about-photo {
+  float: left;                 /* text wraps around the photo */
+  width: 12rem;
+  margin: 0.25rem 1.75rem 1rem 0;
+  border-left: 4px solid var(--brass);
+  background: var(--panel);    /* shows while the image loads */
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;         /* keeps a portrait shape */
+  object-fit: cover;           /* crops your photo to fit instead of squashing it */
+  object-position: center top; /* keeps your face in frame when cropping */
+}
+
+/* Stop the floated photo from spilling into the next section */
+#about::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Small screens: photo goes on its own line above the text */
+@media (max-width: 36rem) {
+  .about-photo {
+    float: none;
+    width: 100%;
+    max-width: 14rem;
+    margin: 0 0 1.5rem;
+  }
+}
