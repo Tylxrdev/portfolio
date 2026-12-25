@@ -5,154 +5,195 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tyler Aigbekaen | Aspiring Front-End / Software Developer</title>
   <meta name="description" content="Portfolio of Tyler Aigbekaen, a computer science student at the University of Benin learning web development.">
-
-  <!-- Fonts (needs internet). If offline, the page falls back to system fonts. -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.loader{display:none}</style></noscript>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- LOADING SCREEN (hidden by script.js when the page is ready) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <p class="loader-name">TYLXR</p>
+    <div class="loader-bar"><span id="loader-fill"></span></div>
+  </div>
 
-  <div class="layout">
+  <div class="frame">
 
-    <!-- SIDEBAR: stays on screen while you scroll (on large screens) -->
-    <header class="sidebar">
-      <div class="sidebar-inner">
-        <h1 class="name">Tyler<br>Aigbekaen</h1>
-        <p class="tagline">Aspiring Front-End / Software Developer.</p>
-
-        <!-- Menu button: only used on small screens (see script.js) -->
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-
-        <nav id="site-nav" aria-label="Main">
-          <ul class="nav-list">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
-
-        <p class="sidebar-note">Benin City, Nigeria</p>
+    <!-- NAV PILL -->
+    <header class="nav">
+      <a class="brand" href="#home"><span class="brand-ring"></span>TYLXR</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-contact" href="#contact">Contact</a>
+        <a class="icon-btn" href="resume.pdf" download aria-label="Download resume">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tray">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main id="main" class="content">
+    <!-- MENU TRAY (slides in on small screens) -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="tray" id="tray" aria-label="Menu" aria-hidden="true">
+      <button class="tray-close" id="tray-close" type="button" aria-label="Close menu">&times;</button>
+      <nav class="tray-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="pill pill-ghost" href="resume.pdf" download>Download resume</a>
+      <p class="tray-social">
+        <a href="https://github.com/Tylxrdev">GitHub</a>
+        <a href="https://www.linkedin.com/in/tyler-aigbekaen-91b3143a0/">LinkedIn</a>
+      </p>
+    </aside>
 
+    <main id="main">
+
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-text">
+          <h1>Aspiring Front-End Developer From Benin City</h1>
+          <p>Computer Science undergraduate at the University of Benin who turns ideas and designs into clean, functional and user-friendly web interfaces.</p>
+          <div class="cta-row">
+            <a class="pill" href="#contact">Let's talk <span class="pill-dot">&nearr;</span></a>
+            <a class="pill pill-ghost" href="resume.pdf" download>Download resume</a>
+          </div>
+        </div>
+
+        <div class="orb" aria-hidden="false">
+          <div class="orb-ring"></div>
+          <div class="orbit"><i></i><i></i><i></i></div>
+          <img class="orb-photo" src="images/profile.jpeg" alt="Photo of Tyler Aigbekaen" width="400" height="400">
+        </div>
+
+        <!-- SKILLS (in the "trusted partners" spot) -->
+        <div class="skills">
+          <p class="skills-label">Skills</p>
+          <ul class="chips">
+            <li><b>&lt;/&gt;</b>HTML</li>
+            <li><b>#</b>CSS</li>
+            <li><b>&harr;</b>Responsive design</li>
+            <li class="chip-learning"><b>JS</b>JavaScript <small>learning</small></li>
+            <li class="chip-learning"><b>&sect;</b>Git and GitHub <small>learning</small></li>
+            <li class="chip-learning"><b>&#9883;</b>React <small>learning</small></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
       <section id="about">
         <h2>About</h2>
-
-        <!-- YOUR PHOTO: save it as images/profile.jpg (inside the images folder next to index.html).
-             If your file has a different name or type (like .png), change the src below. -->
-        <figure class="about-photo">
-          <img src="images/profile.jpeg" alt="Photo of Tyler Aigbekaen" width="320" height="400">
-        </figure>
-
-        <p>Hi, I'm Tyler Aigbekaen, a Computer Science undergraduate at the University of Benin with a growing passion for technology and web development.
-
-I'm an aspiring Front-End Developer who enjoys turning ideas and designs into clean, functional and user-friendly web interfaces. I have foundational knowledge of HTML and CSS and enjoy experimenting with layouts, styling and website design as I continue to develop my skills.</p>
-        <p>Beyond web development, my 12-week SIWES experience at NNPC Exploration and Production Limited introduced me to enterprise IT operations, technical support, troubleshooting and cybersecurity awareness. This experience strengthened my problem-solving abilities and broadened my understanding of technology beyond coding.
-
-I'm always eager to learn, explore new technologies and take on projects that challenge me to grow. My goal is to become a skilled software developer who builds meaningful digital experiences and solves real-world problems.</p>
-        <!-- TIP: Replace or add a sentence about what you enjoy building or why you got into code. -->
+        <div class="card">
+          <p>Hi, I'm Tyler Aigbekaen, a Computer Science undergraduate at the University of Benin with a growing passion for technology and web development. I'm an aspiring Front-End Developer with foundational knowledge of HTML and CSS, and I enjoy experimenting with layouts, styling and website design.</p>
+          <p>My goal is to become a skilled software developer who builds meaningful digital experiences and solves real-world problems.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>B.Sc. Computer Science</h3>
+            <p class="meta">University of Benin &middot; 300 level</p>
+          </article>
+          <article class="card">
+            <h3>Web development (self-study)</h3>
+            <p class="meta">Learning HTML, CSS and JavaScript through hands-on lessons.</p>
+          </article>
+        </div>
       </section>
 
-      <section id="skills">
-        <h2>Skills</h2>
-
-        <h3>Using now</h3>
-        <ul class="tags">
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>Responsive Design</li>
-          <li>Word Press</li>
-        </ul>
-
-        <h3>Learning next</h3>
-        <ul class="tags tags-next">
-          <li>JavaScript</li>
-          <li>Git and GitHub</li>
-          <li>React</li>
-          <li>Node.js
-        </ul>
-        <!-- TIP: Move a skill from "Learning next" to "Using now" once you've built something with it. -->
-      </section>
-
+      <!-- PROJECTS -->
       <section id="projects">
         <h2>Projects</h2>
-
-        <article class="project">
-          <h3>This portfolio website</h3>
-          <p class="meta">HTML, CSS &middot; In progress</p>
-          <p>A responsive personal site written by hand, with no frameworks. It's where I practice layout, spacing and typography.</p>
-          <a href="https://tylxrdev.vercel.app" target="_blank">View live site</a>
-          <!-- When you host it, add: <a href="YOUR-LIVE-LINK">View live site</a> -->
-        </article>
-
-        <article class="project project-empty">
-          <h3>Omnira Ai: coming soon</h3>
-          <p class="meta">React, Python, Node.js &middot; In Progress</p>
-          <p>Your personal A.I Companion!</p>
-          <!-- Copy this whole <article> block for every new project. -->
-        </article>
+        <div class="grid-2">
+          <article class="card">
+            <h3>This portfolio website</h3>
+            <p class="meta">HTML, CSS, JavaScript</p>
+            <p>A responsive personal site written by hand, with no frameworks. Live at tylxr.online.</p>
+          </article>
+          <article class="card">
+            <h3>Omnira Ai</h3>
+            <p class="meta">React, Python, Node.js &middot; In progress</p>
+            <p>A personal AI assistant that can help with many kinds of tasks. The chat interface is the first piece.</p>
+          </article>
+        </div>
       </section>
 
+      <!-- EXPERIENCE + CERTIFICATE -->
       <section id="experience">
         <h2>Experience</h2>
+        <div class="exp">
+          <article class="card">
+            <h3>SIWES industrial trainee, IT Department</h3>
+            <p class="meta">NNPC E&amp;P Limited (NEPL) &middot; 12 weeks, August to October 2026</p>
+            <p>Gained hands-on exposure to IT support, troubleshooting, hardware maintenance, networking and enterprise IT systems. Worked with IT personnel on technical tasks and took part in cybersecurity awareness presentations.</p>
+          </article>
 
-        <article class="entry">
-          <h3>SIWES industrial trainee, IT Department</h3>
-          <p class="meta">NNPC E&amp;P Limited (NEPL) &middot; 12 weeks, August to October 2026</p>
-          <p>Completed my student industrial work experience placement in the company's IT department.</p>
-          <p>gaining hands-on exposure to IT support, troubleshooting, hardware maintenance, networking and enterprise IT systems. Collaborated with IT personnel and participated in technical tasks and cybersecurity awareness presentations.</p>
-          <!-- TIP: Add 2 or 3 sentences about real tasks you did or tools you used there. -->
-        </article>
+          <!-- Put your certificate image at images/nnpc-certificate.jpg -->
+          <figure class="cert" id="cert">
+            <button class="cert-open" id="cert-open" type="button" aria-label="View certificate larger">
+              <img id="cert-img" src="images/nnpc-certificate.jpg" alt="SIWES certificate from NNPC E&amp;P Limited">
+              <span class="cert-missing">Add your certificate at<br>images/nnpc-certificate.jpg</span>
+            </button>
+            <figcaption>SIWES certificate, NNPC E&amp;P Limited</figcaption>
+          </figure>
+        </div>
       </section>
 
-      <section id="education">
-        <h2>Education</h2>
-
-        <article class="entry">
-          <h3>B.Sc. Computer Science</h3>
-          <p class="meta">University of Benin &middot; Currently in 300 level</p>
-        </article>
-
-        <article class="entry">
-          <h3>Web development (self-study)</h3>
-          <p class="meta">freeCodeCamp &middot; In progress</p>
-          <p>Learning HTML, CSS and JavaScript through hands-on lessons.</p>
-        </article>
-      </section>
-
+      <!-- CONTACT -->
       <section id="contact">
         <h2>Contact</h2>
-        <p>I'm open to internships, mentorship and conversations about tech.</p>
-        <ul class="contact-list">
-          <!-- REPLACE the links below with your real details. -->
-          <li><a href="mailto:tyleraigbekaen@gmail.com">tyleraigbekaen@gmail.com</a></li>
-          <li><a href="https://github.com/Tylxrdev">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/tyler-aigbekaen-91b3143a0/">LinkedIn</a></li>
-        </ul>
+        <div class="contact">
+          <div class="card">
+            <p>I'm open to internships, mentorship and conversations about tech.</p>
+            <ul class="links">
+              <li><a href="mailto:tyleraigbekaen@gmail.com">tyleraigbekaen@gmail.com</a></li>
+              <li><a href="https://github.com/Tylxrdev">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/tyler-aigbekaen-91b3143a0/">LinkedIn</a></li>
+            </ul>
+            <a class="pill pill-ghost" href="resume.pdf" download>Download resume</a>
+          </div>
+
+          <form class="card form" id="contact-form" novalidate>
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email">
+            <label for="f-msg">Message</label>
+            <textarea id="f-msg" name="message" rows="5" required></textarea>
+            <input class="trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="pill" type="submit">Send message <span class="pill-dot">&nearr;</span></button>
+            <p class="status" id="form-status" role="status"></p>
+          </form>
+        </div>
       </section>
 
-      <footer class="footer">
-        <p>&copy; 2026 Tyler Aigbekaen. Built with HTML, CSS & JavaScript.</p>
-      </footer>
-
     </main>
+
+    <footer class="footer">
+      <p>&copy; <span id="year">2026</span> Tyler Aigbekaen. Built with HTML, CSS and JavaScript.</p>
+    </footer>
   </div>
 
-  <!-- Back to top: stays hidden until you scroll down (see script.js) -->
-  <button class="to-top" type="button" aria-label="Back to top" hidden>&uarr;</button>
+  <!-- Certificate pop-up -->
+  <dialog class="cert-dialog" id="cert-dialog">
+    <button class="tray-close" id="cert-close" type="button" aria-label="Close">&times;</button>
+    <img src="images/nnpc-certificate.jpg" alt="SIWES certificate from NNPC E&amp;P Limited">
+  </dialog>
 
   <script src="script.js"></script>
 </body>
