@@ -189,3 +189,14 @@ body.tray-open .scrim { opacity: 1; visibility: visible; }
   .orb, .orb-ring, .orb::before, .orbit, .loader-ring { animation: none; }
   .tray, .scrim, .loader { transition: none; }
 }
+
+
+/* ---- Multi-page additions ---- */
+.seen .loader { display: none; }
+section.page { min-height: 60vh; padding-top: 4rem; }
+.page-title {
+  font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; margin-bottom: 1.75rem;
+  background: linear-gradient(#b9b9bf, #fff 70%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tray-links a.active { color: #f0b46a; }
+.nav-contact.active { color: var(--text); }
